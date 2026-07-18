@@ -4,10 +4,6 @@ from scipy.io.wavfile import write
 import speech_recognition as sr
 from deep_translator import GoogleTranslator
 
-# ===========================
-# PALABRAS
-# ===========================
-
 words_by_level = {
     "facil": [
         "gato",
@@ -32,10 +28,6 @@ words_by_level = {
     ]
 }
 
-# ===========================
-# GRABAR AUDIO
-# ===========================
-
 def grabar():
     fs = 44100
     segundos = 5
@@ -55,10 +47,6 @@ def grabar():
 
     print("✅ Grabación terminada.")
 
-# ===========================
-# RECONOCER VOZ
-# ===========================
-
 def reconocer():
     recognizer = sr.Recognizer()
 
@@ -76,19 +64,11 @@ def reconocer():
         print("❌ Error al conectar con Google.")
         return ""
 
-# ===========================
-# TRADUCIR
-# ===========================
-
 def traducir(palabra):
     return GoogleTranslator(
         source="es",
         target="en"
     ).translate(palabra).lower()
-
-# ===========================
-# INTERFAZ
-# ===========================
 
 print("=" * 40)
 print("🎮 HABLA CORRECTO 🎮")
@@ -103,17 +83,9 @@ nivel = input("Elige dificultad (facil / medio / dificil): ").lower()
 while nivel not in words_by_level:
     nivel = input("⚠️ Nivel inválido. Intenta otra vez: ").lower()
 
-# ===========================
-# VARIABLES
-# ===========================
-
 puntos = 0
 errores = 0
 ultima_palabra = ""
-
-# ===========================
-# JUEGO
-# ===========================
 
 while errores < 3:
 
@@ -149,10 +121,6 @@ while errores < 3:
 
     print(f"\n⭐ Puntos: {puntos}")
     print(f"❌ Errores: {errores}/3")
-
-# ===========================
-# FIN
-# ===========================
 
 print("\n" + "=" * 40)
 print("💀 GAME OVER 💀")
