@@ -32,6 +32,9 @@ pip install SpeechRecognition sounddevice scipy numpy deep-translator
 ```bash
 python main.py
 ```
+## Actualización
+
+Este cambio fue realizado en la rama `feature/readme-update` para practicar el uso de Git Branches.
 
 ## Autor
 
